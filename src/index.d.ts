@@ -4,7 +4,11 @@
 - age - число
 - gender - 'male' или 'female'
  */
-export function getPersons();
+type Person = {
+    name: string;
+    age: number;
+    gender: 'male' | 'female';
+};
 
 /*
 Типизируйте функцию personToString, возвращающую строку и принимающую объект одного из следующих форматов:
@@ -18,4 +22,9 @@ export function getPersons();
    - gender - 'male' или 'female'
    - company- строка
  */
-export function personToString(person);
+type Employee = Person & {
+    company: string;
+};
+
+export function getPersons(): Array<Person>;
+export function personToString(person: Person | Employee): string;
